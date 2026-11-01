@@ -192,7 +192,7 @@ workspace_roots:
   - path: /home/alaabadawii/LLMs/AI_Agents
     note: "git repo (12 commits); 4 subprojects"
   - path: /home/alaabadawii/LLMs/AI_Hackthon
-    note: "plain directory; one nested repo plus one non-repo lab"
+    note: "plain directory; Creativa_Hackathon/ holds one nested repo plus one non-repo lab; HackerRank_Hackathon/ holds a nested repo"
   - path: /home/alaabadawii/Quizey
     note: "plain directory; two nested repos"
   - path: /home/alaabadawii/FastAPI
@@ -288,7 +288,7 @@ sources:
   # ===========================================================================
   - name: hackathon-lectures
     type: git
-    local_path: /home/alaabadawii/LLMs/AI_Hackthon/hackathon_lectures
+    local_path: /home/alaabadawii/LLMs/AI_Hackthon/Creativa_Hackathon/creativa_hackathon_lectures
     repo_identity: https://github.com/AlaaBadawii/AI_Hackthon.git
     ref: main
     lifecycle: COMPLETED
@@ -301,7 +301,7 @@ sources:
 
   - name: hackathon-practice-lab
     type: filesystem
-    local_path: /home/alaabadawii/LLMs/AI_Hackthon/hackathon_practice_lab
+    local_path: /home/alaabadawii/LLMs/AI_Hackthon/Creativa_Hackathon/creativa_hackathon_practice_lab
     lifecycle: COMPLETED
     include: *source_code
     description: >
@@ -313,7 +313,7 @@ sources:
   # ===========================================================================
   - name: quizey-v2
     type: git
-    local_path: /home/alaabadawii/Quizey/Quizey_V2
+    local_path: /home/alaabadawii/Quizey/Quizey
     repo_identity: git@github.com:AlaaBadawii/Quizey-V2.git
     ref: main
     lifecycle: ACTIVE
