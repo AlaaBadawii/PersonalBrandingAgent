@@ -257,12 +257,41 @@ sources:
           virtual environment named my_env. Unconventional name, so the
           defaults' .venv/ and venv/ patterns do not reach it, and its .py
           files match the include profile.
+      - pattern: "Build_AI_Agents_using_MCP/MCP_Security_Lab/mcp_security_env/"
+        reason: >
+          a Python virtual environment named mcp_security_env. Unconventional
+          name, so the defaults' .venv/ and venv/ patterns do not reach it, and
+          its .py files match the include profile.
       - pattern: "Vector_Databases_for_RAG_An_Introduction/Books_Advanced_Search/storage/"
         reason: >
           a generated Chroma store under a directory not named chroma_db/, so
           the defaults do not reach it. Derived from the book text it indexes.
       - pattern: "**/generated_*.mp3"
         reason: "audio rendered by the app at runtime, not authored content"
+
+  # ===========================================================================
+  # ~/LLMs/IBM/Build_AI_Agents_using_MCP/Enhanced_MCP_Server
+  #
+  # A separate repository nested inside the IBM monorepo. Registered in its own
+  # right so its revision is tracked independently: it was cloned from
+  # joshuazhou744/enhanced-mcp-server and its local `start` branch carries the
+  # user's authored client/server implementation, which the monorepo's history
+  # does not contain.
+  # ===========================================================================
+  - name: enhanced-mcp-server
+    type: git
+    local_path: /home/alaabadawii/LLMs/IBM/Build_AI_Agents_using_MCP/Enhanced_MCP_Server
+    repo_identity: https://github.com/joshuazhou744/enhanced-mcp-server.git
+    ref: start
+    lifecycle: ACTIVE
+    include: *source_code
+    description: >
+      Enhanced MCP file-operations server and interactive Claude client from the
+      Build AI Agents using MCP coursework. An independent repository cloned
+      from joshuazhou744/enhanced-mcp-server; its local start branch adds the
+      user's README, client.py, and server.py on top of the upstream history.
+      Registered separately from ibm-genai-coursework because the monorepo's
+      revision cannot speak for this repository's commits.
 
   # ===========================================================================
   # ~/LLMs/AI_Agents

@@ -40,6 +40,7 @@ PERIODIC_ROOTS = (
 
 EXPECTED_PERIODIC_SOURCES = {
     "ibm-genai-coursework",
+    "enhanced-mcp-server",
     "ai-agents",
     "hackathon-lectures",
     "hackathon-practice-lab",

@@ -292,6 +292,7 @@ class TestCommittedRegistry:
         """
         assert set(committed_registry.names) == {
             "ibm-genai-coursework",
+            "enhanced-mcp-server",
             "ai-agents",
             "hackathon-lectures",
             "hackathon-practice-lab",
@@ -310,6 +311,41 @@ class TestCommittedRegistry:
         assert any(
             "Style_Finder" in str(entry.path) for entry in committed_registry.not_registered
         )
+
+    def test_the_nested_mcp_repository_is_registered_independently(self, committed_registry):
+        """A repository inside the IBM monorepo must not inherit its revision.
+
+        Enhanced_MCP_Server was cloned separately and carries the user's own
+        commit on its `start` branch, so it is a source in its own right rather
+        than content the monorepo's history speaks for.
+        """
+        source = next(
+            (s for s in committed_registry if s.name == "enhanced-mcp-server"), None
+        )
+        assert source is not None
+        assert source.is_git
+        assert source.local_path.name == "Enhanced_MCP_Server"
+        assert source.ref == "start"
+        assert source.local_path not in {
+            s.local_path for s in committed_registry if s.name == "ibm-genai-coursework"
+        }
+
+    def test_the_mcp_security_lab_virtualenv_is_not_admitted(self, committed_registry):
+        """The unconventional env name must be excluded explicitly, by path.
+
+        The defaults only know `.venv/` and `venv/`, so this environment's
+        third-party `.py` files would otherwise be admitted as authored work.
+        """
+        source = next(
+            s for s in committed_registry if s.name == "ibm-genai-coursework"
+        )
+        venv_file = (
+            "Build_AI_Agents_using_MCP/MCP_Security_Lab/"
+            "mcp_security_env/lib/python3.12/site-packages/pkg/__init__.py"
+        )
+        assert is_admitted(
+            venv_file, source.include, source.exclude_patterns
+        ) is False
 
     def test_every_exclusion_states_a_reason(self, committed_registry):
         for source in committed_registry:
